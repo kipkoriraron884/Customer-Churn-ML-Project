@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .high { color: red; }
+        .medium { color: orange; }
+        .low { color: lightgreen; }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 Customer Churn Dashboard</h1>
+
+<div class="container">
+
+    <!-- Prediction Card -->
+    <div class="card">
+        <h2>Prediction Result</h2>
+        <p>Churn: {{ prediction }}</p>
+        <p>Probability: {{ probability }}%</p>
+
+        <p class="
+        {% if 'High' in risk %}high
+        {% elif 'Medium' in risk %}medium
+        {% else %}low
+        {% endif %}
+        ">
+        {{ risk }}
+        </p>
+    </div>
+
+    <!-- Chart 1 -->
+    <div class="card">
+        <h3>Churn Distribution</h3>
+        <img src="/static/churn_dist.png">
+    </div>
+
+    <!-- Chart 2 -->
+    <div class="card">
+        <h3>Charges vs Churn</h3>
+        <img src="/static/charges.png">
+    </div>
+
+    <!-- Chart 3 -->
+    <div class="card">
+        <h3>Tenure vs Churn</h3>
+        <img src="/static/tenure.png">
+    </div>
+
+</div>
+
+<a href="/">⬅ Back</a>
+
+</body>
+</html>
